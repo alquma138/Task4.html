@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediCare Central — Your Health, Our Priority</title>
+  <meta name="description" content="MediCare Central - Comprehensive healthcare services. Contact us for appointments and emergency care."/>
+  <link rel="icon" href="https://picsum.photos/32" />
+  <style>
+    /* ========== Reset & base ========== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:#223;
+      background: #f6fbff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* ========== Container ========== */
+    .container{max-width:1100px; margin:0 auto; padding:20px;}
+
+    /* ========== Header / Nav ========== */
+    header{
+      background: linear-gradient(90deg,#0b7dd6 0%, #34b3ff 100%);
+      color:#fff;
+    }
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:14px 20px;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700;}
+    .brand img{width:48px; height:48px; border-radius:8px; object-fit:cover; box-shadow:0 2px 6px rgba(0,0,0,.12)}
+    nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0; align-items:center}
+    nav a{color:#fff; font-weight:600; padding:6px 8px; border-radius:6px}
+    nav a:hover{background:rgba(255,255,255,0.12)}
+
+    .cta{
+      background:#fff; color:#0b7dd6; padding:8px 12px; border-radius:8px; font-weight:700;
+      box-shadow:0 4px 10px rgba(11,125,214,0.18)
+    }
+
+    /* ========== Hero ========== */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; padding:40px 0;}
+    .hero-left h1{font-size:34px; margin:0 0 12px; color:#062737}
+    .hero-left p{margin:0 0 18px; color:#0f3a45}
+    .hero-actions{display:flex; gap:10px; align-items:center}
+    .btn{display:inline-block; padding:12px 16px; border-radius:8px; font-weight:700}
+    .btn-primary{background:#0b7dd6; color:#fff}
+    .btn-outline{border:2px solid #0b7dd6; color:#0b7dd6; background:transparent}
+
+    .hero-right{
+      background:#fff; border-radius:12px; padding:18px; box-shadow:0 8px 30px rgba(3,40,51,0.08)
+    }
+    .contact-block{display:flex; gap:12px; align-items:center}
+    .contact-block img{width:80px; height:80px; border-radius:10px; object-fit:cover}
+    .contact-block .info small{color:#607d84; display:block}
+    .pill{display:inline-block; background:#eaf7ff; color:#0b7dd6; padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px}
+
+    /* ========== Sections ========== */
+    section{padding:34px 0}
+    h2.section-title{margin:0 0 18px; color:#05303a}
+    p.lead{margin:0 0 18px; color:#406569}
+
+    .grid{display:grid; gap:18px}
+
+    /* Specialties */
+    .services-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .service{
+      background:linear-gradient(180deg,#fff,#fbfeff);
+      border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(8,36,49,0.06);
+      display:flex; gap:14px; align-items:flex-start;
+    }
+    .service .icon{width:54px; height:54px; border-radius:10px; background:#e8f8ff; display:flex; align-items:center; justify-content:center; font-size:22px; color:#0b7dd6; flex-shrink:0}
+    .service h3{margin:0 0 6px; font-size:18px; color:#0b3b44}
+    .service p{margin:0; color:#486d71; font-size:14px}
+
+    /* Doctors */
+    .doctors-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    .card{
+      background:#fff; border-radius:12px; padding:14px; box-shadow:0 8px 24px rgba(3,40,51,0.06);
+      text-align:center;
+    }
+    .card img{width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:12px}
+    .card h4{margin:6px 0 4px}
+    .card small{color:#5f7e84}
+
+    /* Contact form */
+    .contact-wrap{display:grid; grid-template-columns:1fr 380px; gap:22px; align-items:start}
+    form{background:#fff; padding:20px; border-radius:12px; box-shadow:0 8px 30px rgba(6,46,58,0.06)}
+    form .row{display:flex; gap:10px}
+    form label{display:block; margin-bottom:6px; font-weight:600; color:#154048}
+    form input, form textarea, form select{
+      width:100%; padding:10px 12px; border-radius:8px; border:1px solid #d7e9ee; background:#fbffff;
+      font-size:14px; color:#06343a; outline:none
+    }
+    form textarea{min-height:120px; resize:vertical}
+    .meta{background:#fff; padding:16px; border-radius:12px; box-shadow:0 8px 20px rgba(3,40,51,0.04)}
+    .meta p{margin:0 0 8px}
+
+    /* Footer */
+    footer{padding:18px 0; background:#062737; color:#c6eaf3}
+    footer .foot-row{display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap}
+    .socials a{color:#bfe9ff; margin-left:10px; font-weight:700}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; text-align:left}
+      .contact-wrap{grid-template-columns:1fr}
+      .hero-right{order:2}
+    }
+    @media (max-width:520px){
+      nav ul{display:none}
+      .topbar{padding:12px}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <img src="istockphoto-1404179486-612x612.jpg" alt="logo">
+        <div>
+          <div style="font-size:18px">MediCare Central</div>
+          <div style="font-size:12px; opacity:.92">Your Health, Our Priority</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctors">Doctors</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="cta" href="tel:+15551234567">Call Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <img src="gettyimages-1312706413-612x612.jpg" width="1500px" height="500px">
+
+  <main class="container" id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Quality Care. Compassionate Team.</h1>
+        <p class="lead">MediCare Central provides 24/7 emergency services, advanced diagnostics, specialist consultations and personalized treatment plans to help you and your family stay healthy.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Book Appointment</a>
+          <a class="btn btn-outline" href="#services">Our Services</a>
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap">
+          <div class="pill">Emergency 24/7</div>
+          <div class="pill" style="background:#fff; color:#0b7dd6">Insurance Accepted</div>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-labelledby="contact-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+          <div style="font-weight:800; color:#05303a">Contact & Quick Info</div>
+          <div style="font-size:13px; color:#4b7f88">Open: Mon–Sun • 24 Hrs</div>
+        </div>
+
+        <div class="contact-block">
+          <img src="https://picsum.photos/seed/doctor1/160/160" alt="doctor">
+          <div class="info">
+            <div style="font-weight:800; color:#062737">Emergency Hotline</div>
+            <small>Call anytime for emergencies</small>
+            <div style="margin-top:8px; font-size:18px; font-weight:800; color:#0b7dd6">+1 (555) 123-4567</div>
+          </div>
+        </div>
+
+        <hr style="margin:14px 0; border:none; height:1px; background:#eef8ff">
+
+        <div style="display:grid; gap:8px">
+          <div style="display:flex; justify-content:space-between; color:#256b86">
+            <small>Location</small>
+            <small>123 Health Ave, Wellness City</small>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:#256b86">
+            <small>Email</small>
+            <small>info@medicarecentral.com</small>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 class="section-title">Our Specialties</h2>
+      <p class="lead">Comprehensive departments with experienced specialists and modern facilities.</p>
+
+      <div class="grid services-grid">
+        <div class="service">
+          <div class="icon">🧠</div>
+          <div>
+            <h3>Neurology</h3>
+            <p>Advanced care for neurological disorders, stroke management and rehabilitation.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">🫀</div>
+          <div>
+            <h3>Cardiology</h3>
+            <p>Cardiac diagnostics, intervention and cardiac rehab with specialized care teams.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">🦴</div>
+          <div>
+            <h3>Orthopedics</h3>
+            <p>Joint replacement, sports injuries and minimally invasive orthopedic surgery.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">👶</div>
+          <div>
+            <h3>Pediatrics</h3>
+            <p>Comprehensive child healthcare, immunizations and growth monitoring.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">🧪</div>
+          <div>
+            <h3>Diagnostics</h3>
+            <p>Onsite lab, imaging (X-ray, CT, MRI) and rapid test services.</p>
+          </div>
+        </div>
+
+        <div class="service">
+          <div class="icon">🏥</div>
+          <div>
+            <h3>Emergency</h3>
+            <p>24/7 emergency department with triage and trauma care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctors">
+      <h2 class="section-title">Meet Our Top Rated Doctors</h2>
+      <p class="lead">Experienced specialists across multiple disciplines ready to care for you.</p>
+
+      <div class="grid doctors-grid" style="margin-top:16px">
+        <div class="card">
+          <img src="portrait-handsome-male-doctor-stethoscope-600nw-2480850611.webp">
+          <h4>Dr Alan Walker</h4>
+          <small>Consultant Neurologist</small>
+        </div>
+
+        <div class="card">
+          <img src="doctor-1.jpg">
+          <h4>Dr Tom Chen</h4>
+          <small>Cardiologist</small>
+        </div>
+
+        <div class="card">
+          <img src="pngtree-young-afro-professional-doctor-png-image_13227671.png">
+          <h4>Dr Ben Carter</h4>
+          <small>Orthopedic Surgeon</small>
+        </div>
+
+        <div class="card">
+          <img src="gettyimages-1425798958-612x612.jpg">
+          <h4>Dr Sara Khan</h4>
+          <small>Paediatrician</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact & Appointments</h2>
+      <p class="lead">Fill the form below or use the hotline for urgent matters.</p>
+
+      <div class="contact-wrap" style="margin-top:18px">
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your request has been received (demo).');">
+          <div class="row" style="margin-bottom:10px">
+            <div style="flex:1">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your full name" required>
+            </div>
+            <div style="width:150px">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="0" placeholder="e.g. 35">
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label for="service">Department</label>
+            <select id="service" name="service">
+              <option>General / Primary Care</option>
+              <option>Neurology</option>
+              <option>Cardiology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>Diagnostics</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" placeholder="+1 (555) 123-4567">
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label for="message">Message / Symptoms</label>
+            <textarea id="message" name="message" placeholder="Briefly describe your concern"></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center">
+            <button class="btn btn-primary" type="submit">Request Appointment</button>
+            <a class="btn btn-outline" href="mailto:info@medicarecentral.com">Email Us</a>
+          </div>
+        </form>
+
+        <aside class="meta">
+          <h4 style="margin-top:0">Visit / Contact</h4>
+          <p><strong>Address:</strong> 123 Health Ave, Wellness City</p>
+          <p><strong>Emergency Hotline:</strong> <a href="tel:+15551234567">+1 (555) 123-4567</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@medicarecentral.com">info@medicarecentral.com</a></p>
+          <hr style="margin:10px 0; border:none; height:1px; background:#eef8ff">
+          <p style="font-size:13px; color:#406569">We accept most major insurance providers. Please call for verification and appointment availability.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>
+        <div style="font-weight:800">MediCare Central</div>
+        <div style="font-size:13px; opacity:.9">© <span id="year"></span> MediCare Central. All rights reserved.</div>
+      </div>
+
+      <div style="display:flex; gap:18px; align-items:center">
+        <div style="font-size:14px">Follow us:</div>
+        <div class="socials">
+          <a href="#" aria-label="facebook">FB</a>
+          <a href="#" aria-label="twitter">TW</a>
+          <a href="#" aria-label="instagram">IG</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small interactive/UX touches
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const id = this.getAttribute('href');
+        if (id.length>1) {
+          e.preventDefault();
+          const el = document.querySelector(id);
+          if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
